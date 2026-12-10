@@ -31,11 +31,11 @@ Bu depo, **Orvisign kurulum dosyalarının GitHub'daki resmî indirme kanalıdı
 
 | Platform | İndirilecek dosya | Not |
 |---|---|---|
-| **macOS 13 Ventura ve sonrası** (Apple çipli ve Intel) | [`Orvisign-13.0.6.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Developer ID ile imzalı, Apple onaylı (notarize). Kendi Uygulamalar klasörünüze kurulur; Mac'in parolasını sormaz. |
-| **macOS** — Tarayıcı Yardımcısı | [`Orvisign-Browser-Helper-13.0.6.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Tarayıcı eklentisinin e-imza kartınıza ulaşmasını sağlar |
-| **Windows 10 / 11** (x64 ve ARM64) | [Microsoft Store'da Orvisign](https://apps.microsoft.com/detail/9p7pp83zg7dr?hl=tr-TR&gl=TR) | Store'dan kurulur ve güncellenir. Sürümlerdeki `.msix` dosyaları arşiv kopyasıdır; Windows kurulumu Store'dan yapılır. |
+| **macOS 13 Ventura ve sonrası** (Apple çipli ve Intel) | [`Orvisign-13.0.9.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Developer ID ile imzalı, Apple onaylı (notarize). Kendi Uygulamalar klasörünüze kurulur; Mac'in parolasını sormaz. |
+| **macOS** — Tarayıcı Yardımcısı | [`Orvisign-Browser-Helper-13.0.9.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Tarayıcı eklentisinin e-imza kartınıza ulaşmasını sağlar. Developer ID ile imzalı, Apple onaylı (notarize). |
+| **Windows 10 / 11** (x64 ve ARM64) | [Microsoft Store'da Orvisign](https://apps.microsoft.com/detail/9p7pp83zg7dr?hl=tr-TR&gl=TR) | Store'dan kurulur ve güncellenir. Sürümlerdeki `.msix` dosyaları (13.0.9.0: `Orvisign_13.0.9.0_x64/arm64.msix`, `OrvisignBrowserHelper_13.0.9.0_x64/arm64.msix`) arşiv kopyasıdır; Windows kurulumu Store'dan yapılır. |
 | **Web** | [webapp.orvisign.com](https://webapp.orvisign.com/) | Kurulum gerekmez |
-| **Tarayıcı eklentisi** | [Chrome Web Mağazası](https://chromewebstore.google.com/detail/ddhncflbpobbihnofeclekmdepgleehj) · [Microsoft Edge Eklentileri](https://microsoftedge.microsoft.com/addons/detail/dnbimnofkloaafdmmkkkjbmhmcidgokb) · [Firefox Eklentileri](https://addons.mozilla.org/tr/firefox/addon/orvisign/) | Sürümlerdeki `.zip` dosyaları (Chrome, Edge, Firefox, Opera) mağaza paketlerinin arşiv kopyasıdır |
+| **Tarayıcı eklentisi** | [Chrome Web Mağazası](https://chromewebstore.google.com/detail/ddhncflbpobbihnofeclekmdepgleehj) · [Microsoft Edge Eklentileri](https://microsoftedge.microsoft.com/addons/detail/dnbimnofkloaafdmmkkkjbmhmcidgokb) · [Firefox Eklentileri](https://addons.mozilla.org/tr/firefox/addon/orvisign/) | Sürümlerdeki `.zip` dosyaları (Chrome, Edge, Firefox, Opera; v13.0.9'da 1.5.0) mağaza paketlerinin arşiv kopyasıdır |
 | **iOS** (iPhone ve iPad) | Yakında App Store'da | Geliştirme sürüyor; Turkcell Mobil İmza iOS uygulamasıyla gelecek |
 
 ## E-imza ile PDF imzalama (PAdES)
@@ -115,13 +115,13 @@ Her sürümde bir `SHA256SUMS` dosyası vardır.
 ```bash
 # macOS
 shasum -a 256 -c SHA256SUMS --ignore-missing
-pkgutil --check-signature Orvisign-13.0.6.pkg   # beklenen: Notarization: trusted by the Apple notary service
-spctl -a -vvv -t install Orvisign-13.0.6.pkg   # beklenen: accepted, source=Notarized Developer ID
+pkgutil --check-signature Orvisign-13.0.9.pkg   # beklenen: Notarization: trusted by the Apple notary service
+spctl -a -vvv -t install Orvisign-13.0.9.pkg   # beklenen: accepted, source=Notarized Developer ID
 ```
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash .\Orvisign_13.0.6.0_x64.msix -Algorithm SHA256
+Get-FileHash .\Orvisign_13.0.9.0_x64.msix -Algorithm SHA256
 ```
 
 Özet, `SHA256SUMS` içindeki satırla aynı olmalıdır. macOS kurulum dosyaları **Developer ID Installer: EGEROBOT OTOMASYON MUHENDISLIK PROJE DANISMANLIK SANAYI VE TICARET LIMITED SIRKETI (9S8KV52JV4)** ile imzalı ve Apple onaylıdır.
@@ -135,7 +135,7 @@ Orvisign'ı ve kartınızın PKCS#11 sürücüsünü kurun, kartı takın, **PDF
 **PDF İmzala** ekranında PDF'yi bırakın, damganın yerini ve sayfasını seçin, PIN'inizi girin. PDF; PAdES imzası, görünür damga, karekod ve zaman damgasıyla kaydedilir.
 
 **Mac'te e-imza nasıl kullanılır?**
-`Orvisign-13.0.6.pkg` dosyasını kurun (macOS 13 ve sonrası, Apple çipli ve Intel), kart markanızın macOS sürücüsünü yükleyin ve kartı takın. Kurulum yönetici parolası istemez.
+`Orvisign-13.0.9.pkg` dosyasını kurun (macOS 13 ve sonrası, Apple çipli ve Intel), kart markanızın macOS sürücüsünü yükleyin ve kartı takın. Kurulum yönetici parolası istemez.
 
 **E-imza ile mobil imza arasındaki fark nedir?**
 E-imzada nitelikli sertifika akıllı kartta ya da USB token'da durur ve imza kart okuyucuyla atılır. Mobil imzada sertifika telefon hattınızdaki SIM karttadır ve imza telefondan onaylanır. Orvisign bugün kart ve token ile imzalar; Turkcell Mobil İmza iOS uygulamasıyla gelecek.
