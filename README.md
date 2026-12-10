@@ -31,11 +31,11 @@ This repository is the **official download channel for Orvisign installers on Gi
 
 | Platform | What to download | Notes |
 |---|---|---|
-| **macOS 13 Ventura or later** (Apple silicon and Intel) | [`Orvisign-13.0.6.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Developer ID signed and notarized by Apple. Installs into your own Applications folder without asking for the Mac's password. |
-| **macOS** — Browser Helper | [`Orvisign-Browser-Helper-13.0.6.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Lets the browser extension reach your e-signature card |
-| **Windows 10 / 11** (x64 and ARM64) | [Orvisign on the Microsoft Store](https://apps.microsoft.com/detail/9p7pp83zg7dr) | Installs and updates from the Store. The `.msix` files in each release are archive copies; Windows installs Orvisign from the Store. |
+| **macOS 13 Ventura or later** (Apple silicon and Intel) | [`Orvisign-13.0.9.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Developer ID signed and notarized by Apple. Installs into your own Applications folder without asking for the Mac's password. |
+| **macOS** — Browser Helper | [`Orvisign-Browser-Helper-13.0.9.pkg`](https://github.com/egerobot/orvisign-releases/releases/latest) | Lets the browser extension reach your e-signature card. Developer ID signed and notarized by Apple. |
+| **Windows 10 / 11** (x64 and ARM64) | [Orvisign on the Microsoft Store](https://apps.microsoft.com/detail/9p7pp83zg7dr) | Installs and updates from the Store. The `.msix` files in each release (13.0.9.0: `Orvisign_13.0.9.0_x64/arm64.msix`, `OrvisignBrowserHelper_13.0.9.0_x64/arm64.msix`) are archive copies; Windows installs Orvisign from the Store. |
 | **Web** | [webapp.orvisign.com](https://webapp.orvisign.com/) | No installation |
-| **Browser extension** | [Chrome Web Store](https://chromewebstore.google.com/detail/ddhncflbpobbihnofeclekmdepgleehj) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dnbimnofkloaafdmmkkkjbmhmcidgokb) · [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/orvisign/) | The `.zip` files in each release (Chrome, Edge, Firefox, Opera) are archive copies of the store packages |
+| **Browser extension** | [Chrome Web Store](https://chromewebstore.google.com/detail/ddhncflbpobbihnofeclekmdepgleehj) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dnbimnofkloaafdmmkkkjbmhmcidgokb) · [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/orvisign/) | The `.zip` files in each release (Chrome, Edge, Firefox, Opera; 1.5.0 in v13.0.9) are archive copies of the store packages |
 | **iOS** (iPhone and iPad) | Coming soon to the App Store | In development; the iOS app brings Turkcell Mobile Signature |
 
 ## Sign a PDF with your smart card or USB token (PAdES)
@@ -109,13 +109,13 @@ Every release has a `SHA256SUMS` file.
 ```bash
 # macOS
 shasum -a 256 -c SHA256SUMS --ignore-missing
-pkgutil --check-signature Orvisign-13.0.6.pkg   # expect: Notarization: trusted by the Apple notary service
-spctl -a -vvv -t install Orvisign-13.0.6.pkg   # expect: accepted, source=Notarized Developer ID
+pkgutil --check-signature Orvisign-13.0.9.pkg   # expect: Notarization: trusted by the Apple notary service
+spctl -a -vvv -t install Orvisign-13.0.9.pkg   # expect: accepted, source=Notarized Developer ID
 ```
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash .\Orvisign_13.0.6.0_x64.msix -Algorithm SHA256
+Get-FileHash .\Orvisign_13.0.9.0_x64.msix -Algorithm SHA256
 ```
 
 The checksum must match the line in `SHA256SUMS`. The macOS installers are signed by **Developer ID Installer: EGEROBOT OTOMASYON MUHENDISLIK PROJE DANISMANLIK SANAYI VE TICARET LIMITED SIRKETI (9S8KV52JV4)** and notarized by Apple.
@@ -126,7 +126,7 @@ The checksum must match the line in `SHA256SUMS`. The macOS installers are signe
 Install Orvisign and your card's PKCS#11 driver, insert the card, open **Sign PDF** and drop the PDF. Enter your PIN in Orvisign's own window; the PDF is signed with PAdES, a visible stamp, a QR code and a time stamp.
 
 **How do I sign a PDF with my smart card on a Mac?**
-Install `Orvisign-13.0.6.pkg` (macOS 13 or later, Apple silicon and Intel) and your card brand's macOS driver, then sign as above. The installer needs no administrator password.
+Install `Orvisign-13.0.9.pkg` (macOS 13 or later, Apple silicon and Intel) and your card brand's macOS driver, then sign as above. The installer needs no administrator password.
 
 **How do I use a USB token for a digital signature?**
 A USB token with a PKCS#11 driver works exactly like a card: plug it in, and Orvisign shows it on the Overview screen.
